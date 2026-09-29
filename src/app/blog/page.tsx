@@ -153,6 +153,7 @@ export default function BlogIndexPage() {
         </section>
 
         {/* Featured article */}
+        {featured && (
         <section className="px-6 py-20 md:py-28" style={{ backgroundColor: "#EAE7E3" }}>
           <div className="max-w-5xl mx-auto">
             <p
@@ -224,6 +225,7 @@ export default function BlogIndexPage() {
             </div>
           </div>
         </section>
+        )}
 
         {/* Article grid */}
         <section className="px-6 py-20 md:py-28">

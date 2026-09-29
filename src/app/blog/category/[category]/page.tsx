@@ -30,13 +30,10 @@ export function categoryToSlug(name: string): string {
   return categorySlugMap[name] ?? name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 }
 
+// Articles are stubbed out of the static build, so derive params from the
+// fixed category list — static export fails on an empty params array.
 export async function generateStaticParams() {
-  const slugs = new Set<string>();
-  for (const a of articles) {
-    const slug = categoryToSlug(a.category);
-    slugs.add(slug);
-  }
-  return Array.from(slugs).map((category) => ({ category }));
+  return Object.keys(categoryMap).map((category) => ({ category }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

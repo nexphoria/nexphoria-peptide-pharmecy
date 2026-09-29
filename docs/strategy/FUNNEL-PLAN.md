@@ -1,15 +1,15 @@
 # Nexphoria — Funnel & Site Architecture Plan (living doc)
 
-Status: **DRAFT v0.1 — waiting on two owner decisions (below) and more videos.**
+Status: **v0.2 — Decision 1 made (A: telehealth). Waiting on reference site URL and more videos.**
 Every new video studied gets a notes file in `./learnings/` and updates this plan.
 
 ## Studied so far
 | # | Video | Notes |
 |---|-------|-------|
-| 1 | https://youtu.be/v6DZbjnQqwU | Pending — YouTube rate-limited the transcript fetch |
+| 1 | https://youtu.be/v6DZbjnQqwU | Pending — YouTube blocks automated transcript access; owner to paste transcript |
 | 2 | Launching a Telehealth Brand in 2026 (Toves / Lombardi) | `learnings/02-launching-telehealth-2026.md` |
 
-## Decision 1 — Business model (blocks everything else)
+## Decision 1 — Business model ✅ DECIDED: A (compliant telehealth), 2026-09-29
 The current site says **"For Research Use Only"** in the layout, banner and legal pages,
 while the homepage, intake quiz and stack pages say **"reviewed by a licensed physician
 in your state"**, show physician bios and quote patient lab outcomes ("↑53% IGF-1").
@@ -84,3 +84,34 @@ cross-sell rate · LTV:CAC · refund/decline rate.
 5. Treatment/compound pages with pharmacy + COA transparency.
 6. Account/retention surfaces + referral/affiliate portal.
 7. Performance + analytics pass.
+
+## Phase 1 log (2026-09-29)
+Done:
+- Site metadata/schema repositioned from "research compounds" to telehealth.
+- Removed the "qualified researcher" age gate (eligibility belongs in intake).
+- Removed fabricated clinicians (home, about, /about/team, /about/science-advisors),
+  fabricated patient testimonials and ratings (home, Wolverine "4.9 · 847 reviews"),
+  fabricated researcher reviews (/reviews), and "As seen in" press names.
+- Rewrote Wolverine outcome claims into evidence-honest copy.
+- Fixed pre-existing build failures (duplicate Footer/footer file, missing FAQ data,
+  client-only motion in server pages, event handlers in server homepage, empty blog routes).
+
+Open — must be verified with the platform/pharmacy partner before launch
+(currently stated on site as facts): board-certified clinicians, 24–48h review,
+503A pharmacy, 50-state coverage, free Foundation bloodwork panel, HSA/FSA eligibility,
+cold-chain 48–72h delivery, prices ($189/mo, $249/mo).
+
+Open — compound eligibility: FDA placed several peptides (including BPC-157 and TB-500)
+on its compounding "Category 2" list in 2023. Confirm with the pharmacy partner which
+compounds can legally be compounded today before any protocol goes live
+(Wolverine = BPC-157 + TB-500).
+
+Open — legacy research-use layer still live: /products/*, cart, checkout (RUO banner),
+/compare/* (45 pages vs research vendors), /tools, /compounds, /wholesale, /coa,
+/guides, and ~1,900 research-voiced articles in src/lib/articles (not built).
+Plan: replace with /treatments + /learn in phases 3–5, then remove.
+
+Open — legal entity name is inconsistent: footer says "Nexphoria Health, Inc.",
+legal pages say "Nexphoria Research, LLC". Owner to confirm the operating entity.
+Open — no HIPAA Notice or Accessibility page exists yet (footer links removed);
+HIPAA notice text should come from the telehealth platform partner.

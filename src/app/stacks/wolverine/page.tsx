@@ -164,20 +164,10 @@ export default function WolverineStackPage() {
               The Wolverine<br />Stack
             </h1>
 
-            {/* Stars + reviews */}
-            <div className="flex items-center gap-3">
-              <span className="text-[#B8A44C] text-lg tracking-tight">★★★★★</span>
-              <span className="text-[13px] font-semibold text-[#0F0F0E]">4.9</span>
-              <span className="text-[13px] text-[#9A8F82]">·</span>
-              <a href="#testimonials" className="text-[13px] text-[#9A8F82] underline underline-offset-2 hover:text-[#0F0F0E] transition-colors">
-                847 reviews
-              </a>
-            </div>
-
             {/* Bullet points */}
             <ul className="flex flex-col gap-2.5">
               {[
-                "BPC-157 + TB-500 — the combination elite athletes use",
+                "BPC-157 + TB-500 — two complementary tissue-repair peptides",
                 "Physician-prescribed, 503A compounded",
                 "Free Foundation bloodwork panel included",
                 "Results tracked at 30, 60, 90 days",
@@ -226,7 +216,7 @@ export default function WolverineStackPage() {
                 </summary>
                 <div className="mt-3 text-[13px] leading-relaxed text-[#5A5A58] pr-4">
                   <p>
-                    The Wolverine Stack combines two of the most-studied tissue-repair peptides in sports medicine — BPC-157 and TB-500. Together they create a synergistic recovery protocol that accelerates healing at the cellular level, reduces systemic inflammation, and restores mobility faster than either compound alone. Used by elite athletes, military operators, and longevity-focused physicians, this protocol is now available with full physician oversight and proper 503A compounding.
+                    The Wolverine Stack pairs BPC-157 and TB-500, two peptides studied for their roles in soft-tissue repair signalling. Most of the published evidence comes from preclinical research; human data is still limited. Whether this protocol is appropriate for you is a decision your clinician makes after reviewing your intake.
                   </p>
                 </div>
               </details>
@@ -659,80 +649,6 @@ export default function WolverineStackPage() {
                 View Protocol
               </Link>
             </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* ── TESTIMONIALS ────────────────────────────────────────────────── */}
-      <section id="testimonials" className="py-20 px-6 md:px-12" style={{ backgroundColor: "#0F0F0E" }}>
-        <div className="max-w-7xl mx-auto">
-          <div className="mb-16 flex flex-col gap-3">
-            <p className="text-[11px] font-bold tracking-[0.22em] uppercase" style={{ color: "#B8A44C" }}>
-              Patient Results
-            </p>
-            <h2
-              className="font-display font-light text-[38px] md:text-[48px] leading-[0.95]"
-              style={{ color: "#FAF7F2", letterSpacing: "-0.02em" }}
-            >
-              Wolverine Stack reviews
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-            {[
-              {
-                name: "Marcus T.",
-                age: "38, CrossFit athlete",
-                stars: 5,
-                quote:
-                  "I'd been dealing with a chronic patellar tendon issue for 18 months. Two cortisone shots, PT, everything — nothing stuck. Started the Wolverine Stack in January. By week 6 the pain was at a 2/10. By month 3 I was back to full training. My CRP dropped from 4.2 to 0.8. The bloodwork doesn't lie.",
-                verified: true,
-              },
-              {
-                name: "Rachel M.",
-                age: "44, orthopedic surgeon",
-                stars: 5,
-                quote:
-                  "I prescribe peptides to my patients and I'm also a patient here. The protocol design and the physician review process are legitimate. BPC-157 and TB-500 together is the right call for soft tissue — the synergy is real. My own shoulder labrum recovery time was cut in half. IGF-1 up 34% at 90 days.",
-                verified: true,
-              },
-            ].map((review) => (
-              <div
-                key={review.name}
-                className="rounded-2xl p-8 flex flex-col gap-6"
-                style={{ backgroundColor: "#1A1A18" }}
-              >
-                <div className="flex items-center gap-1">
-                  {Array.from({ length: review.stars }).map((_, i) => (
-                    <span key={i} className="text-[#B8A44C] text-base">★</span>
-                  ))}
-                </div>
-                <blockquote className="text-[14px] leading-relaxed" style={{ color: "rgba(250,247,242,0.75)" }}>
-                  &ldquo;{review.quote}&rdquo;
-                </blockquote>
-                <div className="flex items-center gap-3 mt-auto pt-2 border-t border-white/10">
-                  <div
-                    className="w-9 h-9 rounded-full flex items-center justify-center text-[13px] font-semibold shrink-0"
-                    style={{ backgroundColor: "#B8A44C", color: "#0F0F0E" }}
-                  >
-                    {review.name[0]}
-                  </div>
-                  <div className="flex flex-col">
-                    <span className="text-[13px] font-semibold" style={{ color: "#FAF7F2" }}>{review.name}</span>
-                    <span className="text-[11px]" style={{ color: "rgba(250,247,242,0.45)" }}>{review.age}</span>
-                  </div>
-                  {review.verified && (
-                    <span
-                      className="ml-auto text-[10px] font-bold tracking-[0.12em] uppercase px-2.5 py-1 rounded-full"
-                      style={{ backgroundColor: "rgba(184,164,76,0.15)", color: "#B8A44C" }}
-                    >
-                      Verified patient
-                    </span>
-                  )}
-                </div>
-              </div>
-            ))}
 
           </div>
         </div>

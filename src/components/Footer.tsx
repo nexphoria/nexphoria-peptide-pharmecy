@@ -7,12 +7,12 @@ const columns = [
   {
     heading: "Protocols",
     links: [
-      { label: "Wolverine", href: "/protocols/wolverine" },
-      { label: "Glow", href: "/protocols/glow" },
-      { label: "Restore", href: "/protocols/restore" },
-      { label: "Clarity", href: "/protocols/clarity" },
-      { label: "GLP-1", href: "/protocols/glp1" },
-      { label: "Growth", href: "/protocols/growth" },
+      { label: "Wolverine", href: "/stacks/wolverine" },
+      { label: "Glow", href: "/stacks/glow" },
+      { label: "Restore", href: "/stacks/restore" },
+      { label: "Clarity", href: "/stacks/clarity" },
+      { label: "GLP-1", href: "/stacks/glp1" },
+      { label: "Growth", href: "/stacks/growth" },
     ],
   },
   {
@@ -20,7 +20,7 @@ const columns = [
     links: [
       { label: "How It Works", href: "/how-it-works" },
       { label: "Bloodwork", href: "/bloodwork" },
-      { label: "The Pharmacy", href: "/pharmacy" },
+      { label: "Science & Testing", href: "/science" },
       { label: "Research", href: "/research" },
     ],
   },
@@ -28,7 +28,6 @@ const columns = [
     heading: "Company",
     links: [
       { label: "About", href: "/about" },
-      { label: "Physicians", href: "/physicians" },
       { label: "Contact", href: "/contact" },
     ],
   },
@@ -37,8 +36,6 @@ const columns = [
     links: [
       { label: "Privacy Policy", href: "/privacy" },
       { label: "Terms of Service", href: "/terms" },
-      { label: "HIPAA Notice", href: "/hipaa" },
-      { label: "Accessibility", href: "/accessibility" },
     ],
   },
 ];

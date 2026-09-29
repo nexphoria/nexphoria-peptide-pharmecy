@@ -1,4 +1,5 @@
 // Server Component — no 'use client'
+import PromoDismiss from "@/components/PromoDismiss";
 
 export default function HomePage() {
   const protocols = [
@@ -7,87 +8,42 @@ export default function HomePage() {
       category: "PERFORMANCE",
       name: "Wolverine",
       tagline: "Accelerated recovery & lean mass retention",
-      href: "/protocols/wolverine",
+      href: "/stacks/wolverine",
     },
     {
       image: "https://d8j0ntlcm91z4.cloudfront.net/user_3Ft13W9B0KpsVCGoTUaXE6wshlh/hf_20260701_235305_8ef9c39b-f75c-4da8-98f1-2e1f6b3c6468.png",
       category: "SKIN",
       name: "Glow",
       tagline: "Collagen synthesis & cellular renewal",
-      href: "/protocols/glow",
+      href: "/stacks/glow",
     },
     {
       image: "https://d8j0ntlcm91z4.cloudfront.net/user_3Ft13W9B0KpsVCGoTUaXE6wshlh/hf_20260701_235307_7632a08d-f6a6-432d-90bc-658d1451d272.png",
       category: "LONGEVITY",
       name: "Restore",
       tagline: "Cellular repair & mitochondrial function",
-      href: "/protocols/restore",
+      href: "/stacks/restore",
     },
     {
       image: "https://d8j0ntlcm91z4.cloudfront.net/user_3Ft13W9B0KpsVCGoTUaXE6wshlh/hf_20260701_235307_9fbda3d5-bd1b-4a10-a75b-8111b5b0b436.png",
       category: "COGNITION",
       name: "Clarity",
       tagline: "Neuroplasticity & focus optimization",
-      href: "/protocols/clarity",
+      href: "/stacks/clarity",
     },
     {
       image: "https://d8j0ntlcm91z4.cloudfront.net/user_3Ft13W9B0KpsVCGoTUaXE6wshlh/hf_20260701_235308_d530785b-f136-4a31-97f8-40dad3e6f306.png",
-      category: "VITALITY",
-      name: "Prime",
-      tagline: "Hormonal balance & peak energy",
-      href: "/protocols/prime",
+      category: "SLEEP & GH",
+      name: "Growth",
+      tagline: "Growth-hormone axis & sleep quality",
+      href: "/stacks/growth",
     },
     {
       image: "https://d8j0ntlcm91z4.cloudfront.net/user_3Ft13W9B0KpsVCGoTUaXE6wshlh/hf_20260701_235309_1807427d-3929-419f-824b-32b633515dc9.png",
       category: "METABOLIC",
-      name: "Balance",
-      tagline: "Insulin sensitivity & body composition",
-      href: "/protocols/balance",
-    },
-  ];
-
-  const physicians = [
-    {
-      image: "https://d8j0ntlcm91z4.cloudfront.net/user_3Ft13W9B0KpsVCGoTUaXE6wshlh/hf_20260702_000320_8c406fcc-dfe8-42db-aeb5-07e2543972cf.png",
-      name: "Dr. Marcus Webb",
-      credentials: "MD, FACP",
-      specialty: "Internal Medicine & Longevity",
-    },
-    {
-      image: "https://d8j0ntlcm91z4.cloudfront.net/user_3Ft13W9B0KpsVCGoTUaXE6wshlh/hf_20260702_000320_76d25c6b-7c17-46b5-948f-0a7a5f2466c7.png",
-      name: "Dr. Sarah Chen",
-      credentials: "MD, PhD",
-      specialty: "Endocrinology & Metabolic Health",
-    },
-    {
-      image: "https://d8j0ntlcm91z4.cloudfront.net/user_3Ft13W9B0KpsVCGoTUaXE6wshlh/hf_20260702_000321_9c493a63-2886-4504-ba54-2882a82a19d8.png",
-      name: "Dr. James Okafor",
-      credentials: "MD, CISSN",
-      specialty: "Sports Medicine & Performance",
-    },
-  ];
-
-  const testimonials = [
-    {
-      image: "https://d8j0ntlcm91z4.cloudfront.net/user_3Ft13W9B0KpsVCGoTUaXE6wshlh/hf_20260702_000321_93b46058-2e2f-4e68-b863-26ed13ab461e.png",
-      quote: "My IGF-1 went from 142 to 218 in 90 days. I've tried every protocol out there — nothing moved the needle like Nexphoria's Wolverine stack.",
-      name: "Daniel R.",
-      protocol: "Wolverine Protocol",
-      result: "↑ 53% IGF-1 in 90 days",
-    },
-    {
-      image: "https://d8j0ntlcm91z4.cloudfront.net/user_3Ft13W9B0KpsVCGoTUaXE6wshlh/hf_20260702_000323_2ca4d85d-6943-415f-96e6-625f27d88f01.png",
-      quote: "My physician reviewed my labs and had a personalized protocol ready in under 24 hours. The process felt like concierge medicine.",
-      name: "Priya M.",
-      protocol: "Clarity Protocol",
-      result: "↑ BDNF levels confirmed on follow-up panel",
-    },
-    {
-      image: "https://d8j0ntlcm91z4.cloudfront.net/user_3Ft13W9B0KpsVCGoTUaXE6wshlh/hf_20260702_000321_93b46058-2e2f-4e68-b863-26ed13ab461e.png",
-      quote: "The bloodwork panel alone was worth it. I had no idea my cortisol and testosterone were this far off. The Balance protocol fixed what I didn't know was broken.",
-      name: "Trevor K.",
-      protocol: "Balance Protocol",
-      result: "↓ 28% fasting insulin, ↑ T 38%",
+      name: "GLP-1",
+      tagline: "Appetite regulation & body composition",
+      href: "/stacks/glp1",
     },
   ];
 
@@ -150,15 +106,12 @@ export default function HomePage() {
         .protocol-tile:hover .tile-arrow { background: #B8A44C; transform: translateX(4px); }
         .protocol-tile:hover .tile-img { transform: scale(1.04); }
         .tile-img { transition: transform 0.6s ease; }
-        .press-name {
-          font-family: var(--font-inter, sans-serif);
-          font-weight: 600;
-          font-size: 0.95rem;
-          letter-spacing: 0.08em;
-          color: #6B6560;
-          transition: color 0.2s;
-        }
-        .press-name:hover { color: #0F0F0E; }
+        [data-hover] { transition: opacity 0.2s ease, transform 0.15s ease, background-color 0.2s ease, color 0.2s ease; }
+        [data-hover="dark"]:hover { background-color: #1e1e1c !important; transform: translateY(-1px) !important; }
+        [data-hover="invert"]:hover { background-color: #0F0F0E !important; color: #FAF7F2 !important; transform: translateY(-1px) !important; }
+        [data-hover="lift"]:hover { opacity: 0.88 !important; transform: translateY(-1px) !important; }
+        [data-hover="lift2"]:hover { opacity: 0.88 !important; transform: translateY(-2px) !important; }
+        [data-hover="fade"]:hover { opacity: 0.88 !important; }
       `}</style>
 
       {/* ─── 1. PROMO BAR ─────────────────────────────────────────────── */}
@@ -174,22 +127,7 @@ export default function HomePage() {
               Start now →
             </a>
           </p>
-          <button
-            aria-label="Dismiss promotion"
-            style={{
-              position: "absolute", right: 0,
-              background: "none", border: "none",
-              color: "rgba(255,255,255,0.5)",
-              fontSize: "1.1rem", lineHeight: 1,
-              cursor: "pointer", padding: "2px 6px",
-            }}
-            onClick={() => {
-              const bar = document.getElementById("promo-bar");
-              if (bar) bar.style.display = "none";
-            }}
-          >
-            ×
-          </button>
+          <PromoDismiss targetId="promo-bar" />
         </div>
       </div>
 
@@ -265,14 +203,7 @@ export default function HomePage() {
                   transition: "background 0.2s ease, transform 0.15s ease",
                   whiteSpace: "nowrap",
                 }}
-                onMouseOver={(e) => {
-                  (e.currentTarget as HTMLAnchorElement).style.backgroundColor = "#1e1e1c";
-                  (e.currentTarget as HTMLAnchorElement).style.transform = "translateY(-1px)";
-                }}
-                onMouseOut={(e) => {
-                  (e.currentTarget as HTMLAnchorElement).style.backgroundColor = "#0F0F0E";
-                  (e.currentTarget as HTMLAnchorElement).style.transform = "translateY(0)";
-                }}
+                data-hover="dark"
               >
                 Start Assessment
               </a>
@@ -297,16 +228,7 @@ export default function HomePage() {
                   transition: "background 0.2s ease, color 0.2s ease, transform 0.15s ease",
                   whiteSpace: "nowrap",
                 }}
-                onMouseOver={(e) => {
-                  (e.currentTarget as HTMLAnchorElement).style.backgroundColor = "#0F0F0E";
-                  (e.currentTarget as HTMLAnchorElement).style.color = "#FAF7F2";
-                  (e.currentTarget as HTMLAnchorElement).style.transform = "translateY(-1px)";
-                }}
-                onMouseOut={(e) => {
-                  (e.currentTarget as HTMLAnchorElement).style.backgroundColor = "transparent";
-                  (e.currentTarget as HTMLAnchorElement).style.color = "#0F0F0E";
-                  (e.currentTarget as HTMLAnchorElement).style.transform = "translateY(0)";
-                }}
+                data-hover="invert"
               >
                 See Protocols
               </a>
@@ -608,14 +530,7 @@ export default function HomePage() {
                 marginTop: "2.5rem",
                 transition: "opacity 0.2s ease, transform 0.15s ease",
               }}
-              onMouseOver={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.opacity = "0.88";
-                (e.currentTarget as HTMLAnchorElement).style.transform = "translateY(-1px)";
-              }}
-              onMouseOut={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.opacity = "1";
-                (e.currentTarget as HTMLAnchorElement).style.transform = "translateY(0)";
-              }}
+              data-hover="lift"
             >
               Begin My Assessment
             </a>
@@ -784,210 +699,10 @@ export default function HomePage() {
               textDecoration: "none",
               transition: "opacity 0.2s ease",
             }}
-            onMouseOver={(e) => { (e.currentTarget as HTMLAnchorElement).style.opacity = "0.88"; }}
-            onMouseOut={(e) => { (e.currentTarget as HTMLAnchorElement).style.opacity = "1"; }}
+            data-hover="fade"
           >
             Claim Free Panel →
           </a>
-        </div>
-      </section>
-
-      {/* ─── 8. PHYSICIAN SECTION ─────────────────────────────────────── */}
-      <section style={{ backgroundColor: "#FAF7F2" }} className="w-full py-20 lg:py-28">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
-          <p
-            style={{
-              fontFamily: "var(--font-inter, sans-serif)",
-              fontSize: "0.7rem",
-              fontWeight: 600,
-              letterSpacing: "0.14em",
-              color: "#B8A44C",
-              marginBottom: "1rem",
-            }}
-          >
-            OUR PROVIDERS
-          </p>
-          <h2
-            style={{
-              fontFamily: "var(--font-cormorant, Georgia, serif)",
-              fontSize: "clamp(2.4rem, 3.5vw, 3.75rem)",
-              fontWeight: 300,
-              letterSpacing: "-0.02em",
-              color: "#0F0F0E",
-              marginBottom: "3.5rem",
-              lineHeight: 1.08,
-            }}
-          >
-            Board-certified doctors.
-            <br />
-            Real protocols.
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
-            {physicians.map((doc, i) => (
-              <div key={i} className="flex flex-col items-center text-center">
-                <div
-                  style={{
-                    width: "160px",
-                    height: "160px",
-                    borderRadius: "9999px",
-                    overflow: "hidden",
-                    marginBottom: "1.5rem",
-                    border: "3px solid #E4E0D8",
-                  }}
-                >
-                  <img
-                    src={doc.image}
-                    alt={doc.name}
-                    loading="lazy"
-                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                  />
-                </div>
-                <p
-                  style={{
-                    fontFamily: "var(--font-cormorant, Georgia, serif)",
-                    fontSize: "1.5rem",
-                    fontWeight: 400,
-                    color: "#0F0F0E",
-                    letterSpacing: "-0.01em",
-                    marginBottom: "0.25rem",
-                  }}
-                >
-                  {doc.name}
-                </p>
-                <p
-                  style={{
-                    fontFamily: "var(--font-inter, sans-serif)",
-                    fontSize: "0.78rem",
-                    fontWeight: 600,
-                    color: "#B8A44C",
-                    letterSpacing: "0.06em",
-                    marginBottom: "0.4rem",
-                  }}
-                >
-                  {doc.credentials}
-                </p>
-                <p
-                  style={{
-                    fontFamily: "var(--font-inter, sans-serif)",
-                    fontSize: "0.85rem",
-                    color: "#6B6560",
-                  }}
-                >
-                  {doc.specialty}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── 9. TESTIMONIALS ──────────────────────────────────────────── */}
-      <section style={{ backgroundColor: "#FFFFFF" }} className="w-full py-20 lg:py-28">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
-          <p
-            style={{
-              fontFamily: "var(--font-inter, sans-serif)",
-              fontSize: "0.7rem",
-              fontWeight: 600,
-              letterSpacing: "0.14em",
-              color: "#B8A44C",
-              marginBottom: "1rem",
-            }}
-          >
-            PATIENT OUTCOMES
-          </p>
-          <h2
-            style={{
-              fontFamily: "var(--font-cormorant, Georgia, serif)",
-              fontSize: "clamp(2.4rem, 3.5vw, 3.75rem)",
-              fontWeight: 300,
-              letterSpacing: "-0.02em",
-              color: "#0F0F0E",
-              marginBottom: "3.5rem",
-              lineHeight: 1.08,
-            }}
-          >
-            Real people.
-            <br />
-            Real biomarkers.
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-            {testimonials.map((t, i) => (
-              <div
-                key={i}
-                style={{
-                  backgroundColor: "#FAF7F2",
-                  borderRadius: "20px",
-                  padding: "2rem 1.75rem",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "1.25rem",
-                }}
-              >
-                {/* Stars */}
-                <div style={{ display: "flex", gap: "4px" }}>
-                  {Array.from({ length: 5 }).map((_, j) => (
-                    <svg key={j} width="14" height="14" viewBox="0 0 14 14" fill="#B8A44C">
-                      <path d="M7 1l1.73 3.51L12.5 5.07l-2.75 2.68.65 3.78L7 9.74l-3.4 1.79.65-3.78L1.5 5.07l3.77-.56L7 1z" />
-                    </svg>
-                  ))}
-                </div>
-                {/* Quote */}
-                <p
-                  style={{
-                    fontFamily: "var(--font-cormorant, Georgia, serif)",
-                    fontSize: "1.15rem",
-                    fontStyle: "italic",
-                    color: "#2C2A27",
-                    lineHeight: 1.6,
-                    flexGrow: 1,
-                  }}
-                >
-                  "{t.quote}"
-                </p>
-                {/* Patient */}
-                <div style={{ display: "flex", gap: "1rem", alignItems: "center" }}>
-                  <img
-                    src={t.image}
-                    alt={t.name}
-                    loading="lazy"
-                    style={{
-                      width: "44px",
-                      height: "44px",
-                      borderRadius: "9999px",
-                      objectFit: "cover",
-                      flexShrink: 0,
-                    }}
-                  />
-                  <div>
-                    <p
-                      style={{
-                        fontFamily: "var(--font-inter, sans-serif)",
-                        fontSize: "0.82rem",
-                        fontWeight: 600,
-                        color: "#0F0F0E",
-                        marginBottom: "0.2rem",
-                      }}
-                    >
-                      {t.name} · {t.protocol}
-                    </p>
-                    <p
-                      style={{
-                        fontFamily: "var(--font-inter, sans-serif)",
-                        fontSize: "0.75rem",
-                        color: "#B8A44C",
-                        fontWeight: 600,
-                      }}
-                    >
-                      {t.result}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -1210,42 +925,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ─── 12. PRESS LOGOS ──────────────────────────────────────────── */}
-      <section
-        style={{ backgroundColor: "#F0EDE7", borderTop: "1px solid #E4E0D8" }}
-        className="w-full py-8"
-      >
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-12 flex flex-wrap items-center gap-6 lg:gap-10">
-          <p
-            style={{
-              fontFamily: "var(--font-inter, sans-serif)",
-              fontSize: "0.7rem",
-              fontWeight: 600,
-              letterSpacing: "0.12em",
-              color: "#9A948E",
-              textTransform: "uppercase",
-              flexShrink: 0,
-            }}
-          >
-            As seen in
-          </p>
-          <div
-            style={{
-              width: "1px",
-              height: "20px",
-              backgroundColor: "#D8D4CE",
-              flexShrink: 0,
-            }}
-            className="hidden sm:block"
-          />
-          {["Men's Health", "Forbes", "Healthline", "WebMD", "Longevity"].map((press, i) => (
-            <span key={i} className="press-name">
-              {press}
-            </span>
-          ))}
-        </div>
-      </section>
-
       {/* ─── 13. FINAL CTA DARK ───────────────────────────────────────── */}
       <section
         style={{ backgroundColor: "#0F0F0E" }}
@@ -1286,14 +965,7 @@ export default function HomePage() {
               marginBottom: "1.75rem",
               transition: "opacity 0.2s ease, transform 0.15s ease",
             }}
-            onMouseOver={(e) => {
-              (e.currentTarget as HTMLAnchorElement).style.opacity = "0.88";
-              (e.currentTarget as HTMLAnchorElement).style.transform = "translateY(-2px)";
-            }}
-            onMouseOut={(e) => {
-              (e.currentTarget as HTMLAnchorElement).style.opacity = "1";
-              (e.currentTarget as HTMLAnchorElement).style.transform = "translateY(0)";
-            }}
+            data-hover="lift2"
           >
             Begin Assessment →
           </a>
